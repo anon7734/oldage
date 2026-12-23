@@ -210,10 +210,14 @@ function on(obj,name,fn){obj.addEventListener(name,fn,false);}
 function cancel(e){if(e&&e.preventDefault)e.preventDefault();}
 function now(){return window.performance&&typeof window.performance.now==='function'?window.performance.now():+new Date();}
 var RAF=window.requestAnimationFrame||window.webkitRequestAnimationFrame||function(cb){return setTimeout(cb,16);};
-var saveName='oldage.removal.life.6',optName='oldage.removal.options.1';
+var saveName='oldage.removal.life.6',optName='oldage.removal.options.2';
 function take(n){try{return JSON.parse(window.localStorage.getItem(n));}catch(e){return null;}}
 function put(n,obj){try{window.localStorage.setItem(n,JSON.stringify(obj));return true;}catch(e){return false;}}
-var options=take(optName)||{}, soundOn=options.sound===true, lite=!!options.lite;
+// Version 1 wrote "muted" on first load, even before any user input.
+function readOptions(){
+ return take(optName)||{lite:!!(take('oldage.removal.options.1')||{}).lite};
+}
+var options=readOptions(), soundOn=options.sound!==false, lite=!!options.lite;
 var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var s=null,scene='title',ageTime=0,pause=false,confirmReset=false,last=0,tall=false,compact=false;
 var hidden=false,dirty=true,didSave=true,frameWait=0;
@@ -2880,7 +2884,7 @@ function unpause(){
  if(doc.activeElement&&doc.activeElement.blur)doc.activeElement.blur();
  dirty=true;
 }
-function titleStart(){if(scene==='title'&&!pause){enableSound();startStory(false);}}
+function titleStart(){if(scene==='title'&&!pause){enableSound();confirmSound();startStory(false);}}
 function goNext(){
  if(pause||scene==='title'||scene==='field')return;
  if(scene==='receipt'&&ageTime<.25)return;
@@ -2900,8 +2904,8 @@ el('back').onclick=function(){
  unpause();
  if(reset)startStory(true);
  else if(trialMode){
-  trialMode=false;autoLite=false;options=take(optName)||{};
-  soundOn=options.sound===true;lite=!!options.lite;
+  trialMode=false;autoLite=false;options=readOptions();
+  soundOn=options.sound!==false;lite=!!options.lite;
   if(volume)volume.gain.value=soundOn?.22:0;
   try{window.history.replaceState(null,'',window.location.href.split('#')[0]);}catch(ex){window.location.hash='';}
   s=readSave();enter('title');
