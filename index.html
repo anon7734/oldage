@@ -558,7 +558,7 @@ function ran(n){return floor(random()*n);}
 function clamp(x,a,b){return x<a?a:(x>b?b:x);}
 function smooth(t){t=clamp(t,0,1);return t*t*(3-2*t);}
 function fn(n){return locale.number(n)}
-function money(v){return '\u2066KRW\u00a0'+fn(v*10000)+'\u2069'}
+function money(v){return '\u2066'+fn(v*10000)+'\u2069'}
 function fixedInk(t,x,y,size,c,center,maxWidth){
  p.save();
  if('direction' in p)p.direction=locale.rtl()?'rtl':'ltr';
@@ -1092,8 +1092,8 @@ function diner(tier){
   box(5+i*17,12,16,17+ran(4),'#bd4934');box(7+i*17,14,12,2,'#e67e48');
  }
  box(86,9,91,35,'#603e32');box(89,11,85,31,'#ebe1b2');box(91,13,81,27,'#30474a');
- fixedInk(T.dish,95,18,12,cream,false,42);fixedInk('KRW',140,15,7,'#ecad6b',false,19);
- fixedInk(fn(5000),140,24,8,'#ffc371',false,27);box(102,34,60,1,'#c88048');
+ fixedInk(T.dish,95,18,12,cream,false,39);
+ fixedInk(fn(5000),137,19,10,'#ffc371',false,23);box(102,34,60,1,'#c88048');
  for(i=0;i<7;i++){
   x=187+14*i;box(x,11,11,30,i%2?'#ebc687':'#e8b178');
   box(x+1,12,9,4,'#ac4636');for(j=0;j<4;j++)box(x+3,19+j*4,5,2,'#775143');
